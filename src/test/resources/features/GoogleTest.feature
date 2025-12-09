@@ -1,6 +1,7 @@
 Feature: Google simple test
 
   @firefox
+#    @chrome
   Scenario: do a google search
     Given I'm on the google home page
     When I search for wwe

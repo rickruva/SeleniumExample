@@ -26,13 +26,14 @@ public class Driver {
             case "chrome": driver = SetUpChrome();
             break;
             case "firefox": driver = SetUpFireFox();
+            break;
             default: throw new RuntimeException("Web browser not supported: " + browser);
         }
         wait = new WebDriverWait(driver, Duration.ofSeconds(waitDuration));
         return driver;
     }
 
-    private WebDriver SetUpFireFox() {
+    private WebDriver SetUpChrome() {
         WebDriverManager.chromedriver().setup();
 
         ChromeOptions options = new ChromeOptions();
@@ -44,13 +45,13 @@ public class Driver {
         return new ChromeDriver(options);
     }
 
-    private WebDriver SetUpChrome() {
+    private WebDriver SetUpFireFox() {
         WebDriverManager.firefoxdriver().setup();
 
         FirefoxOptions options = new FirefoxOptions();
         options.setHeadless(false);
-        options.addArguments("--width=1920");
-        options.addArguments("--height=1200");
+        options.addArguments("--width 1920");
+        options.addArguments("--height 1200");
 
         return new FirefoxDriver(options);
     }

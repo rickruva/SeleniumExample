@@ -12,12 +12,21 @@ public class Hooks {
 
     @Before
     public void setup(Scenario scenario) {
-        String browser = scenario.getSourceTagNames()
-                .stream()
-                .map(x -> x.substring(1))
-                .filter(validBrowsers::contains)
-                .findFirst()
-                .orElse("chrome");
+//        String browser = scenario.getSourceTagNames()
+//                .stream()
+//                .map(tag -> {
+//                    if(tag.startsWith("@") && tag.length() > 1) return tag.substring(1);
+//                    return tag.replace("@","");
+//                })
+//                .map(String::toLowerCase)
+//                .filter(validBrowsers::contains)
+//                .findFirst()
+//                .orElse("chrome");
+        String browser = "chrome";
+        if(scenario.getSourceTagNames().contains("@firefox")){
+            browser = "firefox";
+        }
+        //String browser
 
         System.out.println(browser);
 
