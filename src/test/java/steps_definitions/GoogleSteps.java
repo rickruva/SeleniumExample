@@ -1,21 +1,13 @@
 package steps_definitions;
 
 import Actions.GoogleActions;
-import Actions.GoogleFFActions;
-import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 public class GoogleSteps {
-    GoogleActions ga2;
-    GoogleFFActions ga = new GoogleFFActions();
 
-//
-//    @Before
-//    public void setup() {
-//        ga = new GoogleActions();
-//    }
+    GoogleActions ga = new GoogleActions();
 
     @Given("I'm on the google home page")
     public void ImOnGoogleHomePage() {
