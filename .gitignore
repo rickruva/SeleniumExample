@@ -37,3 +37,12 @@ build/
 
 ### Mac OS ###
 .DS_Store
+/.idea/copilot.data.migration.agent.xml
+/.idea/copilot.data.migration.ask2agent.xml
+/.idea/copilot.data.migration.edit.xml
+/docs/Cucumber.html
+/Reports/cucumber.json
+/Reports/Cucumber-results.xml
+/.idea/encodings.xml
+/.idea/misc.xml
+/.idea/vcs.xml

@@ -13,11 +13,8 @@ public class GooglePage {
     @FindBy(name = "q")
     private WebElement searchBar;
 
-    @FindBy(name = "btnK")
-    private WebElement searchButton;
-
-    @FindBy(xpath = "//cite")
-    private List<WebElement> expectedResult;
+    @FindBy(className = "tool-item")
+    private WebElement creatorLinks;
 
     public GooglePage(){
         PageFactory.initElements(Driver.getDriver(), this);

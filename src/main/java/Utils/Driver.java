@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxDriverLogLevel;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -50,8 +51,11 @@ public class Driver {
 
         FirefoxOptions options = new FirefoxOptions();
         options.setHeadless(false);
+        options.setLogLevel(FirefoxDriverLogLevel.ERROR);
         options.addArguments("--width 1920");
         options.addArguments("--height 1200");
+        System.setProperty(FirefoxDriver.SystemProperty.BROWSER_LOGFILE,"/dev/null");
+
 
         return new FirefoxDriver(options);
     }
